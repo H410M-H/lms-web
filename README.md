@@ -1,29 +1,31 @@
-# Create T3 App
+# MSNS-DEV® Learning & Revenue Management System (`lms-web`)
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+[![CI](https://github.com/H410M-H/lms-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/H410M-H/lms-web/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/H410M-H/lms-web?include_prereleases&style=flat-square)](https://github.com/H410M-H/lms-web/releases) [![Discussions](https://img.shields.io/github/discussions/H410M-H/lms-web?style=flat-square)](https://github.com/H410M-H/lms-web/discussions)
 
-## What's next? How do I make an app with this?
+Early T3 Stack web portal for **M. S. Naz High School** handling student registration with auto-generated IDs (`regAutoId`), class assignments, fee structures, and employee salary increments. (Evolved into production `H410M-H/msns-build`).
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+## 📸 Visual Preview (Live Production Evolution — `lms.msns.edu.pk`)
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+![MSNS LMS Portal](docs/screenshots/lms-production.png)
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+## 🗄️ Prisma Data Models
 
-## Learn More
+`users` · `sessions` · `classes` · `students` · `StudentClass` · `employees` · `fees` · `SalaryAssignment` · `SalaryIncrement`
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+## 🛠️ Tech Stack
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+- **Framework**: Next.js, React, TypeScript
+- **API & ORM**: tRPC, Prisma ORM (`@auth/prisma-adapter`), PostgreSQL
+- **Auth & UI**: NextAuth.js, Tailwind CSS, Radix UI, React Hook Form
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+## 🚀 Getting Started
 
-## How do I deploy this?
-
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+```bash
+git clone https://github.com/H410M-H/lms-web.git
+cd lms-web
+npm ci
+cp .env.example .env    # DATABASE_URL, NEXTAUTH_URL, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET
+./start-database.sh
+npx prisma db push
+npm run dev
+```
